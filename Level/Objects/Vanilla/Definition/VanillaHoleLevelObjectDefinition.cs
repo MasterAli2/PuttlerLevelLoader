@@ -38,8 +38,8 @@ public class VanillaHoleLevelObjectDefinition : LevelObjectDefinition
         diffA *= 2f;
 
         float rightSize, leftSize, vertSize;
-        rightSize = size.x/2f-0.4096f/2f;
-        leftSize = size.y/2f-0.4096f/2f;
+        rightSize = size.x;
+        leftSize = size.y;
         vertSize = size.z;
 
         SpriteRenderer leftSpriteRenderer = leftSide.GetComponent<SpriteRenderer>();
@@ -98,7 +98,7 @@ public class VanillaHoleLevelObjectDefinition : LevelObjectDefinition
         SerialLevelObject serialLevelObject = new SerialLevelObject();
 
         serialLevelObject.data["pos"] = Vec3D.toJson(Vector3.zero);
-        serialLevelObject.data["size"] = Vec3D.toJson(new(2f, 3f, 1f));
+        serialLevelObject.data["size"] = Vec3D.toJson(new(1f, 2f, 1f));
         serialLevelObject.data["rot"] = JsonDocument.Parse("0").RootElement;
 
         return Place(serialLevelObject);
