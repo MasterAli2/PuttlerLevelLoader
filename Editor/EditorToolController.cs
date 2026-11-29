@@ -72,6 +72,14 @@ class EditorToolController : MonoBehaviour
     // Rect
 
     public bool rectingObject;
+    public enum ToolSide
+    {
+        Right = 1,
+        Left = 2,
+        Up = 3,
+        Down = 4,
+    }
+
 
     public GameObject rectToolObj;
 
@@ -84,6 +92,8 @@ class EditorToolController : MonoBehaviour
     public BoxCollider2D rectToolSideLeft;
     public BoxCollider2D rectToolSideTop;
     public BoxCollider2D rectToolSideBottom;
+
+    public ToolSide rectScaleSide = ToolSide.Right;
 
 
     void Awake()
@@ -238,7 +248,169 @@ class EditorToolController : MonoBehaviour
     }
     void Rect()
     {
-        
+        Vector2 mousePos = (Vector2)Utils.pointerWorldPos();
+
+        if (rectingObject && EditorManager.Instance.mainSelectedObject != null)
+        {   
+            Vector3 axis = rectScaleSide switch
+            {
+                ToolSide.Right or ToolSide.Left => rectToolObj.transform.right,
+                _ => rectToolObj.transform.up
+            };
+
+            Transform holeBack = EditorManager.Instance.mainSelectedObject.transform.GetChild(3);
+            Transform middleSide = EditorManager.Instance.mainSelectedObject.transform.GetChild(6);
+            Transform leftSide = EditorManager.Instance.mainSelectedObject.transform.GetChild(4);
+            Transform rightSide = EditorManager.Instance.mainSelectedObject.transform.GetChild(5);
+
+            Transform? targetsideobjforhole = rectScaleSide switch
+            {
+                ToolSide.Left => leftSide,
+                ToolSide.Right => rightSide,
+                ToolSide.Down => middleSide,
+                ToolSide.Up => middleSide,
+            };
+
+            if (rectScaleSide == ToolSide.Right || rectScaleSide == ToolSide.Left)
+            {
+                Vector3 offset = mousePos - (Vector2)(targetsideobjforhole.TransformPoint(new Vector3((rectScaleSide is ToolSide.Right) ? -0.5f : 0.5f, 0f, 0f)));
+
+                float distance = Vector3.Dot(offset, axis);
+
+                if (rectScaleSide is ToolSide.Left)
+                {
+                    distance *= -1f;
+                }
+
+                distance = Mathf.Max(distance, 0.25f);
+
+                Utils.ResizeX(targetsideobjforhole, distance, (rectScaleSide == ToolSide.Right) ? true : false);
+                FitRectToolToLevelHoleObj(EditorManager.Instance.mainSelectedObject.transform);
+            }
+            if (rectScaleSide is ToolSide.Down or ToolSide.Up)
+            {
+                Vector2 decisionPoint = rectScaleSide is ToolSide.Down ? (Vector2)holeBack.TransformPoint(0f, 0.5f, 0f) : (Vector2)startPos;
+
+                Vector2 decisionPoint2 = rectScaleSide is ToolSide.Down ? (Vector2)targetsideobjforhole.TransformPoint(0f, 0.5f, 0f) : decisionPoint + ((Vector2)holeBack.TransformPoint(0f, 0.5f, 0f)-(Vector2)targetsideobjforhole.TransformPoint(0f, 0.5f, 0f));
+
+                Vector2 topEdge = (Vector2)holeBack.TransformPoint(0f, 0.5f, 0f);
+                Vector2 bottomEdge1 = (Vector2)middleSide.TransformPoint(0f, -0.5f, 0f);
+
+
+
+                Vector3 offset = mousePos - decisionPoint2;
+
+                Vector2 sideOffset = mousePos - decisionPoint;
+
+                float distance = Vector3.Dot(offset, axis);
+                float sideDistance = Vector3.Dot(sideOffset, axis);
+
+                if (rectScaleSide is ToolSide.Down)
+                {
+                    distance *= -1f;
+                    sideDistance *= -1f;
+                }
+
+
+
+                distance = Mathf.Max(distance, 0.5f);
+
+                float d1 = Mathf.Abs(((Vector2)holeBack.TransformPoint(0f, 0.5f, 0f)-(Vector2)targetsideobjforhole.TransformPoint(0f, 0.5f, 0f)).y);
+
+                sideDistance = Mathf.Max(sideDistance, 0.5f + d1);
+                
+                
+
+                Utils.ResizeY(targetsideobjforhole, distance, false);
+
+                Utils.ResizeY(rightSide, sideDistance, false);
+                Utils.ResizeY(leftSide, sideDistance, false);
+
+
+                if (rectScaleSide is ToolSide.Up)
+                {
+                    Vector3 bottomEdge = middleSide.TransformPoint(0f, -0.5f, 0f);
+
+                    Vector3 correction = startPos - bottomEdge;
+
+                    float d = Vector3.Dot(correction, axis);
+
+                    EditorManager.Instance.mainSelectedObject.transform.position += axis * d;
+                }
+
+                FitRectToolToLevelHoleObj(EditorManager.Instance.mainSelectedObject.transform);
+            }
+        }
+
+        ToolSide? detectedSide = null;
+        var overlaps = Physics2D.OverlapPointAll(mousePos);
+        if (overlaps != null)
+        {
+            foreach (var col in overlaps)
+            {
+                if (col == rectToolSideRight)
+                {
+                    detectedSide = ToolSide.Right;
+                    break;
+                }
+                if (col == rectToolSideLeft)
+                {
+                    detectedSide = ToolSide.Left;
+                    break;
+                }
+                if (col == rectToolSideTop)
+                {
+                    detectedSide = ToolSide.Up;
+                    break;
+                }
+                if (col == rectToolSideBottom)
+                {
+                    detectedSide = ToolSide.Down;
+                    break;
+                }
+            }
+        }
+
+        bool isOverlapping = detectedSide != null;
+
+        bool down = Input.GetMouseButtonDown(0);
+
+        if (down && isOverlapping && EditorManager.Instance.isActive && !GameManager.Instance.IsStarted)
+        {
+            if (detectedSide != null)
+                rectScaleSide = detectedSide.Value;
+
+            StartRect();
+        }
+
+        bool up = Input.GetMouseButtonUp(0);
+        if (up)
+        {
+            StopRect();
+        }
+
+    }
+    void StartRect()
+    {
+        startMousePos = Utils.pointerWorldPos();
+
+        rectingObject = true;
+
+        if (EditorManager.Instance.mainSelectedObject == null) return;
+
+        // todo make this have its own field as it may interfere with canceling tools in the future
+        startPos = EditorManager.Instance.mainSelectedObject.transform.GetChild(6).TransformPoint(0f, -0.5f, 0f);
+    }
+    void StopRect()
+    {
+        if (EditorManager.Instance.mainSelectedObject == null) return;
+
+        EditorManager.Instance.mainSelectedObject.OnEditorDrop();
+        rectingObject = false;
+
+        onDrop?.Invoke();
+
+        EditorManager.Instance.mainSelectedObject.OnEditorUpdate();
     }
 
     void Trash()
@@ -602,6 +774,9 @@ class EditorToolController : MonoBehaviour
 
     void FitRectToolToLevelHoleObj(Transform target)
     {
+        rectToolObj.transform.position = target.position;
+        rectToolObj.transform.rotation = target.rotation;
+
         rectToolObj.transform.localScale = target.localScale;
 
         Transform holeBack = target.GetChild(3);
