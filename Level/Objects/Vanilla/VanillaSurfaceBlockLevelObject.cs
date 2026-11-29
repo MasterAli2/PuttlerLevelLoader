@@ -23,6 +23,6 @@ public class VanillaSurfaceBlockLevelObject : BaseLevelObject
 
     public override BaseSelectableObject.Abilities GetAbilities()
     {
-        return BaseSelectableObject.Abilities.All;
+        return BaseSelectableObject.Abilities.Default;
     }
 }

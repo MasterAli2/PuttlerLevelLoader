@@ -13,6 +13,6 @@ public class VanillaHoleLevelObject : BaseLevelObject
 
     public override BaseSelectableObject.Abilities GetAbilities()
     {
-        return BaseSelectableObject.Abilities.All;
+        return BaseSelectableObject.Abilities.canMove | BaseSelectableObject.Abilities.canRotate | BaseSelectableObject.Abilities.canRect;
     }
 }
