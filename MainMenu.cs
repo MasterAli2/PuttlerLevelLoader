@@ -86,14 +86,14 @@ static class MainMenu
 
         mainStartAnimation._animation.AddClip(BundleManager.ExtraMenuGoEditor, BundleManager.ExtraMenuGoEditor.name);
 
-        StartAnimation startAnimation1 = editorButton.AddComponent<StartAnimation>();
+        StartAnimation startAnimation1 = levelButton.AddComponent<StartAnimation>();
         startAnimation1.animationName = BundleManager.ExtraMenuGoEditor.name;
         startAnimation1._animation = mainStartAnimation._animation;
 
-        Button _editorButton = editorButton.GetComponent<Button>();
-        _editorButton.interactable = true;
-        _editorButton.onClick = new Button.ButtonClickedEvent();
-        _editorButton.onClick.AddListener((System.Action)(() => {
+        Button _levelButton = levelButton.GetComponent<Button>();
+        _levelButton.interactable = true;
+        _levelButton.onClick = new Button.ButtonClickedEvent();
+        _levelButton.onClick.AddListener((System.Action)(() => {
             Utils.TryPlayAnim(startAnimation1);
         }));
         
