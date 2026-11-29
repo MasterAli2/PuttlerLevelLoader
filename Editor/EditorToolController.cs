@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Drawing;
 using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
@@ -315,9 +313,9 @@ class EditorToolController : MonoBehaviour
 
                 distance = Mathf.Max(distance, 0.5f);
 
-                float d1 = Mathf.Abs(((Vector2)holeBack.TransformPoint(0f, 0.5f, 0f)-(Vector2)targetsideobjforhole.TransformPoint(0f, 0.5f, 0f)).y);
+                //float d1 = Mathf.Abs(((Vector2)holeBack.TransformPoint(0f, 0.5f, 0f)-(Vector2)targetsideobjforhole.TransformPoint(0f, 0.5f, 0f)).y);
 
-                sideDistance = Mathf.Max(sideDistance, 0.5f + d1);
+                sideDistance = Mathf.Max(sideDistance, 0.5f + 0.21497512f);
                 
                 
 
