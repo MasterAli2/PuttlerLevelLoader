@@ -215,5 +215,14 @@ public class EditorUI : MonoBehaviour
 
     }
 
+    void Update()
+    {
+        // The game will sometimes enable this by itself (ex: when game stops)
+        if (EditorManager.Instance.isActive && mainButtonHolder.activeSelf)
+        {
+            mainButtonHolder.SetActive(false);
+        }
+    }
+
 
 }
