@@ -13,6 +13,12 @@ public class VanillaHoleLevelObjectDefinition : LevelObjectDefinition
         
         BaseLevelObject baseLevelObject = obj.AddComponent<VanillaHoleLevelObject>();
         obj.AddComponent<BaseSelectableObject>();
+
+        // Make objective bigger cuz it keeps clipping trough it
+        var objective = obj.transform.GetChild(2).gameObject;
+        objective.transform.localPosition = new(0f, 0f, 0f);
+        objective.GetComponent<BoxCollider2D>().size = new Vector2(1f, 2f);
+
         return baseLevelObject;
         
     }
