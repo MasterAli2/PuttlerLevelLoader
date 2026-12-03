@@ -11,6 +11,9 @@
     <Reference Include="MelonLoader">
       <HintPath>/home/ali/.local/share/com.kesomannen.gale/puttler/profiles/test2/MelonLoader/net6/MelonLoader.dll</HintPath>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>/home/ali/.local/share/com.kesomannen.gale/puttler/profiles/test2/MelonLoader/net6/0Harmony.dll</HintPath>
+    </Reference>
     
     <Reference Include="UnityEngine">
       <HintPath>/home/ali/.local/share/com.kesomannen.gale/puttler/profiles/test2/MelonLoader/Il2CppAssemblies/UnityEngine.dll</HintPath>
@@ -63,7 +66,9 @@
     <Reference Include="UnityEngine.AnimationModule.dll">
       <HintPath>/home/ali/.local/share/com.kesomannen.gale/puttler/profiles/test2/MelonLoader/Il2CppAssemblies/UnityEngine.AnimationModule.dll</HintPath>
     </Reference>
-    
+    <Reference Include="Unity.InputSystem.dll">
+      <HintPath>/home/ali/.local/share/com.kesomannen.gale/puttler/profiles/test2/MelonLoader/Il2CppAssemblies/Unity.InputSystem.dll</HintPath>
+    </Reference>
     
   </ItemGroup>
 

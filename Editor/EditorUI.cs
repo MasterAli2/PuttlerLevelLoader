@@ -152,8 +152,10 @@ public class EditorUI : MonoBehaviour
     void toggleEditor()
     {
         if (EditorManager.Instance.isActive)
-        {
-            mainButtonHolder.SetActive(true);
+        {   
+            if (!GameManager.Instance.IsStarted)
+                mainButtonHolder.SetActive(true);
+                
             editorButtons1.SetActive(false);
         }
         else
@@ -170,6 +172,13 @@ public class EditorUI : MonoBehaviour
         {
             EditorToolController.Instance.OnDeSelect();
         }
+
+        // Clear any picked up tools when switching
+        ToolController.Instance.StopRotation();
+        ToolController.Instance.NoAudioResetTool();
+
+        // this part destroys it if it dosent get reset cuz it dosent have a place yet
+        ToolController.Instance.NoAudioDestroyTool();
     }
     void setupEditorButtons()
     {

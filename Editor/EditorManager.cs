@@ -25,6 +25,31 @@ public class EditorManager : MonoBehaviour
     public bool inEditor = false;
     public bool isActive = false;
 
+    public static bool isActiveStatic
+    {
+        get
+        {
+            if (EditorManager.Instance && EditorManager.Instance.isActive)
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+    public static bool inEditorStatic
+    {
+        get
+        {
+            if (EditorManager.Instance)
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+
     public float selectCoolDown = 0f;
 
 

@@ -16,6 +16,8 @@ public class PuttlerLevelLoader : MelonMod
 
         RegisterInIl2Cpp();
 
+        EditorPatches.Patch(this.HarmonyInstance);
+
         LevelObjectRegistry.Build();
         BundleManager.init();
         LocalData.init();
