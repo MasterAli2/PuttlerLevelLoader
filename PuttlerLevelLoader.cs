@@ -60,5 +60,7 @@ public class PuttlerLevelLoader : MelonMod
         ClassInjector.RegisterTypeInIl2Cpp<VanillaPortalLevelObject>();
         ClassInjector.RegisterTypeInIl2Cpp<VanillaSurfaceBlockLevelObject>();
         ClassInjector.RegisterTypeInIl2Cpp<InJectedBundle>();
+
+        ClassInjector.RegisterTypeInIl2Cpp<ObjectiveBallSelectableObject>();
     }
 }

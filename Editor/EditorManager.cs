@@ -1,4 +1,5 @@
 using Harmony;
+using Il2Cpp;
 using MelonLoader;
 using MelonLoader.TinyJSON;
 using UnityEngine;
@@ -83,6 +84,8 @@ public class EditorManager : MonoBehaviour
         gameObject.AddComponent<EditorOutline>();
 
         var a = GameObject.Instantiate(BundleManager.testPrefab);
+
+        LevelBuilder.objectObjectiveBall.AddComponent<ObjectiveBallSelectableObject>();
     }
     
     void Update()
@@ -128,7 +131,7 @@ public class EditorManager : MonoBehaviour
             
             SelectObj(obj);
 
-            obj.OnEditorUpdate();
+            //obj.OnEditorUpdate();
             
             return;
         }
@@ -167,7 +170,14 @@ public class EditorManager : MonoBehaviour
 
     public static void SaveEditorAsIs()
     {
+        if (GameManager.Instance.IsStarted)
+            return;
+
         CustomLevel customLevel = LevelManager.currentLevel;
+
+        Vector2 ballPos = LevelBuilder.objectObjectiveBall.transform.position;
+        customLevel.ballX = ballPos.x;
+        customLevel.ballY = ballPos.y;
 
         customLevel.levelObjects = new();
 

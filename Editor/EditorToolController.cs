@@ -337,6 +337,8 @@ class EditorToolController : MonoBehaviour
                 }
 
                 FitRectToolToLevelHoleObj(EditorManager.Instance.mainSelectedObject.transform);
+
+                EditorManager.Instance.mainSelectedObject.OnEditorUpdate();
             }
         }
 
@@ -443,6 +445,7 @@ class EditorToolController : MonoBehaviour
             
             rotateToolPivot.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
             EditorManager.Instance.mainSelectedObject.transform.rotation = rotateToolPivot.rotation;
+            EditorManager.Instance.mainSelectedObject.OnEditorUpdate();
         }
 
         bool isOverlapping = Physics2D.OverlapPointAll(mousePos).Contains(rotateToolButton);
@@ -521,6 +524,8 @@ class EditorToolController : MonoBehaviour
 
             moveToolObj.transform.position = toolPos;
             EditorManager.Instance.mainSelectedObject.transform.position = desiredObjPos;
+
+            EditorManager.Instance.mainSelectedObject.OnEditorUpdate();
         }
 
         ToolDirection? detectedDragState = null;
@@ -666,6 +671,7 @@ class EditorToolController : MonoBehaviour
                 new Vector3(mainSelectedObject.localScale.x, startScale.y + mousePosDifference.y, mainSelectedObject.localScale.z);
             }
 
+            EditorManager.Instance.mainSelectedObject.OnEditorUpdate();
         }
 
         ToolDirection? detectedDragState = null;

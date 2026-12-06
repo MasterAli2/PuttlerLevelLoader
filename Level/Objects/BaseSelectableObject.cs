@@ -27,7 +27,7 @@ public class BaseSelectableObject : MonoBehaviour
     }
     public BaseSelectableObject(IntPtr ptr) : base(ptr) {}
 
-    public BaseLevelObject baseLevelObject;
+    public BaseLevelObject? baseLevelObject;
 
     public const string TAG = "Selectable Level Object";
 
@@ -37,13 +37,13 @@ public class BaseSelectableObject : MonoBehaviour
 
         baseLevelObject = GetComponentInParent<BaseLevelObject>();
 
-        baseLevelObject.baseSelectableObjects.Add(this);
+        baseLevelObject?.baseSelectableObjects.Add(this);
     }
 
     public virtual void Trash() {
         OnEditorTrash();
 
-        baseLevelObject.Trash();
+        baseLevelObject?.Trash();
     }
 
 
@@ -55,15 +55,15 @@ public class BaseSelectableObject : MonoBehaviour
             EditorManager.Instance.UnSelect();
         }
 
-        baseLevelObject.OnEditorTrash(); 
+        baseLevelObject?.OnEditorTrash(); 
     }
-    public virtual void OnEditorPickup(){ baseLevelObject.OnEditorPickup(); }
-    public virtual void OnEditorDrop(){ baseLevelObject.OnEditorDrop(); }
-    public virtual void OnEditorSelectMain(){ baseLevelObject.OnEditorSelectMain(); }
-    public virtual void OnEditorUnSelectMain(){ baseLevelObject.OnEditorUnSelectMain(); }
-    public virtual void OnEditorUpdate(){ baseLevelObject.OnEditorUpdate(); }
+    public virtual void OnEditorPickup(){ baseLevelObject?.OnEditorPickup(); }
+    public virtual void OnEditorDrop(){ baseLevelObject?.OnEditorDrop(); }
+    public virtual void OnEditorSelectMain(){ baseLevelObject?.OnEditorSelectMain(); }
+    public virtual void OnEditorUnSelectMain(){ baseLevelObject?.OnEditorUnSelectMain(); }
+    public virtual void OnEditorUpdate(){ baseLevelObject?.OnEditorUpdate(); }
 
-    public virtual BaseSelectableObject.Abilities GetAbilities() { return baseLevelObject.GetAbilities(); }
+    public virtual BaseSelectableObject.Abilities GetAbilities() { return baseLevelObject?.GetAbilities() ?? Abilities.None; }
     
 }
 
