@@ -141,6 +141,9 @@ public class EditorManager : MonoBehaviour
 
     public void SelectObj(BaseSelectableObject levelObject)
     {
+        if (GameManager.Instance.IsStarted)
+            return;
+
         levelObject.OnEditorSelectMain();
 
         mainSelectedObject = levelObject;
