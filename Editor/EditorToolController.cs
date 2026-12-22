@@ -14,6 +14,7 @@ class EditorToolController : MonoBehaviour
     public float moveGridsize = 0.1f;
     public float rotateGridsize = 9f;
     public float scaleGridsize = 0.1f;
+    public float rectGridSize = 0.1f;
     public bool gridActive = true;
 
     public Vector3 startPos;
@@ -280,6 +281,9 @@ class EditorToolController : MonoBehaviour
                     distance *= -1f;
                 }
 
+                if (EditorManager.Instance.snapToGrid)
+                    distance = Utils.snapToGridValue(distance, rectGridSize);
+
                 distance = Mathf.Max(distance, 0.25f);
 
                 Utils.ResizeX(targetsideobjforhole, distance, (rectScaleSide == ToolSide.Right) ? true : false);
@@ -309,7 +313,15 @@ class EditorToolController : MonoBehaviour
                     sideDistance *= -1f;
                 }
 
+                if (EditorManager.Instance.snapToGrid)
+                {
+                    float d = sideDistance - distance;
 
+                    distance = Utils.snapToGridValue(distance, rectGridSize);
+                    //sideDistance = Utils.snapToGridValue(sideDistance, rectGridSize);
+
+                    sideDistance = d + distance;
+                }
 
                 distance = Mathf.Max(distance, 0.5f);
 
