@@ -57,6 +57,9 @@ public class VanillaMovingPlatformLevelObjectDefinition : LevelObjectDefinition
         pointA.AddComponent<BaseSelectableObject>();
         pointB.AddComponent<BaseSelectableObject>();
 
+        BoxCollider2D pointBBC = pointB.AddComponent<BoxCollider2D>();
+        pointBBC.isTrigger = true;
+
         Transform platform = obj.transform.GetChild(0);
         Transform shadow = obj.transform.GetChild(1);
 
